@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EventSphere — Prototype</title>
+
+  <!-- cache-busted CSS (change v number if you update) -->
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <header>
+    <h1>EventSphere</h1>
+    <div id="authArea"></div>
+  </header>
+
+  <div class="container">
+
+    <div class="grid">
+
+      <!-- Left column (events + filters) -->
+      <main>
+        <section class="card" id="leftPanel"></section>
+
+        <section class="card" style="margin-top:16px;">
+          <h3>Search & Filters</h3>
+          <div class="small">Quick filter events</div>
+          <div class="searchrow">
+            <input id="searchKeyword" placeholder="Search title or description" />
+            <input id="filterDate" type="date" />
+          </div>
+
+          <div class="searchrow">
+            <select id="filterRole">
+              <option value="">Any category</option>
+              <option value="conference">Conference</option>
+              <option value="workshop">Workshop</option>
+              <option value="meetup">Meetup</option>
+              <option value="webinar">Webinar</option>
+              <option value="expo">Expo</option>
+              <option value="hackathon">Hackathon</option>
+              <option value="bootcamp">Bootcamp</option>
+              <option value="networking">Networking</option>
+            </select>
+
+            <div style="margin-left:auto;display:flex;gap:8px">
+              <button id="applyFilters">Apply</button>
+              <button id="clearFilters" class="secondary">Clear</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right column (create + tickets) -->
+      <aside>
+        <section class="card">
+          <h3>Create Event (Organizer)</h3>
+          <label>Title<input id="evtTitle" /></label>
+          <label>Category<select id="evtCategory">
+            <option value="conference">Conference</option>
+            <option value="workshop">Workshop</option>
+            <option value="meetup">Meetup</option>
+            <option value="webinar">Webinar</option>
+            <option value="expo">Expo</option>
+            <option value="hackathon">Hackathon</option>
+            <option value="bootcamp">Bootcamp</option>
+            <option value="networking">Networking</option>
+          </select></label>
+
+          <label>Description<textarea id="evtDesc" rows="3"></textarea></label>
+          <label>Start Date<input id="evtStart" type="datetime-local" /></label>
+          <label>End Date<input id="evtEnd" type="datetime-local" /></label>
+          <label>Location<input id="evtLocation" placeholder="Venue or online link" /></label>
+          <label>Ticket Price (INR)<input id="evtPrice" type="number" value="0" /></label>
+          <label>Ticket Quantity<input id="evtQty" type="number" value="50" /></label>
+
+          <div style="margin-top:10px;display:flex;gap:8px;">
+            <button id="createEventBtn">Create Event</button>
+            <button id="resetCreateBtn" class="secondary">Reset</button>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:14px">
+          <h3>Your Tickets</h3>
+          <div id="ticketsList" class="small">Login to view tickets</div>
+        </section>
+      </aside>
+    </div>
+
+    <div id="statusBar" class="small" style="margin-top:12px"></div>
+    <footer class="footer">Prototype — client-only, stores data in localStorage.</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
